@@ -1,12 +1,14 @@
 /* ═══════════════════════════════════════════════════════════════
-   RRUM — Interacciones «Estación RRUM»
+   RRUM — Interacciones «Estación RRUM» (solo el índice)
    1. Canvas de ondas (interferencia reactiva al cursor)
    2. Ecualizador del hero (barras según ancho del contenedor)
    3. Dial de sintonía ligado al scroll
    4. Reveal + contadores
-   5. Nav móvil
-   6. Noticias + ticker via WP REST API (con fallback amable)
+   Nav móvil: ver nav.js (Layout lo carga en todas las páginas)
+   Noticias + ticker: ver posts.js (módulo compartido con archivo/lector)
    ═══════════════════════════════════════════════════════════════ */
+import { fetchPostsPage, renderGrid, stripHtml } from "./posts.js";
+
 (function () {
   "use strict";
 
@@ -196,9 +198,11 @@
 
   // Anclas de navegación: sintoniza de inmediato la sección destino
   // (el scroll animado ya no puede dejar la aguja «desfasada»)
-  document.querySelectorAll('a[href^="#"]').forEach((a) => {
+  // El Header usa `/#<id>` para funcionar también desde /noticia/ y /noticias/.
+  document.querySelectorAll('a[href^="#"], a[href^="/#"]').forEach((a) => {
     a.addEventListener("click", () => {
-      const target = document.getElementById(decodeURIComponent(a.getAttribute("href").slice(1)));
+      const href = a.getAttribute("href") || "";
+      const target = document.getElementById(decodeURIComponent(href.slice(href.indexOf("#") + 1)));
       if (!target?.dataset.freq) return;
       tune(parseFloat(target.dataset.freq), target.dataset.name || "");
       clearTimeout(anchorLockTimer);
@@ -273,114 +277,29 @@
     }, { threshold: 0.5 });
     counters.forEach((c) => co.observe(c));
   }
-
-  /* ────────────────────────────────────────────────────────────
-     5 · NAV móvil
-     ──────────────────────────────────────────────────────────── */
-  const toggle = document.getElementById("navToggle");
-  const nav = document.getElementById("mainNav");
-  if (toggle && nav) {
-    toggle.addEventListener("click", () => {
-      const open = nav.classList.toggle("open");
-      toggle.setAttribute("aria-expanded", String(open));
-    });
-    nav.querySelectorAll("a").forEach((a) =>
-      a.addEventListener("click", () => nav.classList.remove("open"))
-    );
-  }
-
-  /* ────────────────────────────────────────────────────────────
-     6 · NOTICIAS + TICKER — WP REST API
-     Fetch directo, sin caché. Si el WP falla: mensaje discreto en
-     el grid y el ticker conserva sus ítems estáticos.
-     ──────────────────────────────────────────────────────────── */
-  const WP_BASE = "https://rrum.mx"; // en producción basta '/wp-json/...'
-  // Categorías «Noticias» (2) y «Comunicados» (7) — la query acepta ambas a la vez
-  const POSTS_URL = WP_BASE + "/wp-json/wp/v2/posts?per_page=6&categories=2,7&_embed";
-
+  /* ------------------------------------------------------------
+     5 · NOTICIAS + TICKER — WP REST API (via posts.js)
+     Fetch directo, sin cache. Si el WP falla: mensaje discreto en
+     el grid y el ticker conserva sus items estaticos.
+     ------------------------------------------------------------ */
   const grid = document.getElementById("postsGrid");
   const postsError = document.getElementById("postsError");
   const tickerLive = document.getElementById("tickerLive");
   const tickerStatic = document.getElementById("tickerStatic");
 
-  function stripHtml(html) {
-    const d = document.createElement("div");
-    d.innerHTML = html || "";
-    return (d.textContent || "").trim();
-  }
-
-  function truncate(text, max = 140) {
-    return text.length > max ? text.slice(0, max - 1).trimEnd() + "…" : text;
-  }
-
-  function fmtDate(iso) {
-    try {
-      return new Intl.DateTimeFormat("es-MX", { day: "long", month: "long", year: "numeric" })
-        .format(new Date(iso)).replace(/^./, (c) => c.toUpperCase());
-    } catch { return ""; }
-  }
-
-  function postCard(post, i) {
-    const media = post._embedded?.["wp:featuredmedia"]?.[0];
-    const img = media?.source_url;
-    const alt = media?.alt_text || stripHtml(post.title.rendered);
-    const cat = post._embedded?.["wp:term"]?.[0]?.[0]?.name || "RRUM";
-    const date = fmtDate(post.date);
-    const title = stripHtml(post.title.rendered);
-    const excerpt = truncate(stripHtml(post.excerpt?.rendered || ""));
-    const link = post.link;
-
-    const card = document.createElement("article");
-    card.className =
-      "group overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-linen transition hover:-translate-y-1.5 hover:shadow-xl";
-    card.innerHTML = "";
-    card.innerHTML = `
-      <a class="relative block overflow-hidden" href="${link}" target="_blank" rel="noopener" aria-label="${title}"></a>
-    `;
-
-    const a = card.firstElementChild;
-
-    if (img) {
-      const im = document.createElement("img");
-      im.src = img; im.alt = alt; im.loading = "lazy";
-      im.className = "h-40 w-full object-cover transition duration-500 group-hover:scale-105";
-      a.appendChild(im);
-    } else {
-      const ph = document.createElement("div");
-      ph.className = `relative h-40 w-full cover-${(i % 6) + 1}`;
-      a.appendChild(ph);
-    }
-
-    const pill = document.createElement("span");
-    pill.className =
-      "absolute left-4 top-4 rounded-full border border-white/15 bg-ink-0/75 px-3 py-1.5 font-head text-[11px] uppercase tracking-[.14em] text-cream";
-    pill.textContent = cat;
-    a.appendChild(pill);
-
-    const body = document.createElement("a");
-    body.className = "block px-6 pb-7 pt-5";
-    body.href = link; body.target = "_blank"; body.rel = "noopener";
-    body.innerHTML = `
-      <p class="m-0 font-head text-[13px] text-[#8b897f]">${date}</p>
-      <h3 class="mt-2 font-head font-medium text-lg leading-snug text-ink-1 transition group-hover:text-orange-deep"></h3>
-      <p class="mt-3 text-[15px] leading-relaxed text-[#6b6a63]"></p>
-    `;
-    body.querySelector("h3").textContent = title;
-    body.querySelector("p:last-child").textContent = excerpt || "—";
-    card.appendChild(body);
-
-    return card;
-  }
-
   function renderPosts(posts) {
-    if (!grid) return;
-    grid.innerHTML = "";
-    posts.forEach((p, i) => grid.appendChild(postCard(p, i)));
+    renderGrid(grid, posts);
     if (tickerLive && posts.length) {
-      const items = posts.slice(0, 6).map((p) => stripHtml(p.title.rendered));
-      tickerLive.innerHTML = [...items, ...items]
-        .map((t) => `<span>${t}</span><i class="text-[9px] opacity-65">◆</i>`)
-        .join("");
+      const items = posts.slice(0, 6).map((p) => stripHtml(p.title?.rendered || ""));
+      tickerLive.innerHTML = "";
+      [...items, ...items].forEach((t) => {
+        const span = document.createElement("span");
+        span.textContent = t;
+        const dot = document.createElement("i");
+        dot.className = "text-[9px] opacity-65";
+        dot.textContent = "\u25c6";
+        tickerLive.append(span, dot);
+      });
       tickerLive.style.display = "contents";
       if (tickerStatic) tickerStatic.style.display = "none";
     }
@@ -391,11 +310,12 @@
     if (postsError) postsError.hidden = false;
   }
 
-  fetch(POSTS_URL, { signal: AbortSignal.timeout(9000) })
-    .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
-    .then((posts) => (Array.isArray(posts) ? renderPosts(posts) : Promise.reject("respuesta inesperada")))
-    .catch((err) => {
-      console.warn("[RRUM] WP API no disponible:", err?.message || err);
-      showPostsError();
-    });
+  if (grid) {
+    fetchPostsPage({ page: 1, perPage: 6 })
+      .then(({ posts }) => renderPosts(posts))
+      .catch((err) => {
+        console.warn("[RRUM] WP API no disponible:", err?.message || err);
+        showPostsError();
+      });
+  }
 })();

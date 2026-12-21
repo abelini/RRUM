@@ -1,0 +1,99 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+---
+
+<Layout
+  title="Nota — Red de Radios Universitarias de México"
+  description="Lee las últimas noticias y comunicados de la Red de Radios Universitarias de México."
+  script="noticia"
+>
+  <Header />
+  <main class="bg-cream-2">
+    <div class="mx-auto w-full max-w-[820px] px-7 pt-[150px] pb-[110px] max-md:pt-[120px] max-md:pb-[78px]">
+      <a
+        class="inline-flex items-center gap-2 font-head text-[14px] font-medium text-ink-1 transition hover:text-orange-deep"
+        href="/#desde-la-red"
+      >
+        <i class="fa-solid fa-arrow-left text-[11px]" aria-hidden="true"></i>
+        Volver a Desde la red
+      </a>
+
+      <div id="notaApp" class="mt-10" aria-live="polite" aria-busy="true">
+        <!-- Estado: cargando (skeleton) -->
+        <div id="notaLoading" aria-hidden="true">
+          <div class="h-3.5 w-40 animate-pulse rounded bg-cream"></div>
+          <div class="mt-5 h-11 w-full animate-pulse rounded bg-cream"></div>
+          <div class="mt-3 h-11 w-2/3 animate-pulse rounded bg-cream"></div>
+          <div class="mt-8 h-64 w-full animate-pulse rounded-2xl bg-cream"></div>
+          <div class="mt-8 space-y-3">
+            <div class="h-4 w-full animate-pulse rounded bg-cream"></div>
+            <div class="h-4 w-full animate-pulse rounded bg-cream"></div>
+            <div class="h-4 w-5/6 animate-pulse rounded bg-cream"></div>
+            <div class="h-4 w-2/3 animate-pulse rounded bg-cream"></div>
+          </div>
+          <p class="sr-only">Cargando la nota…</p>
+        </div>
+
+        <!-- Estado: nota cargada -->
+        <article id="notaContent" hidden>
+          <p id="notaKicker" class="font-head text-[12.5px] font-medium uppercase tracking-[.22em] text-orange"></p>
+          <h1
+            id="notaTitle"
+            tabindex="-1"
+            class="mt-4 font-head text-[clamp(30px,4.6vw,48px)] font-bold leading-[1.15] text-ink-1 outline-none"
+          ></h1>
+          <p id="notaExcerpt" class="mt-5 text-[19px] leading-relaxed text-[#6b6a66]" hidden></p>
+
+          <figure id="notaCover" class="mt-9" hidden>
+            <img id="notaCoverImg" alt="" class="w-full rounded-2xl bg-white object-cover ring-1 ring-linen" />
+            <figcaption id="notaCoverCaption" class="mt-3 text-center text-[14px] text-[#8b897f]" hidden></figcaption>
+          </figure>
+
+          <div id="notaBody" class="nota-body mt-9"></div>
+
+          <div class="mt-12 flex flex-wrap items-center gap-4 border-t border-linen pt-8">
+            <a
+              class="inline-flex items-center gap-2 rounded-full border border-[#d8d5cf] bg-white px-6 py-3 font-head text-[14.5px] font-medium text-ink-1 transition hover:-translate-y-0.5 hover:border-orange hover:text-orange-deep"
+              href="/#desde-la-red"
+            >
+              <i class="fa-solid fa-arrow-left text-[11px]" aria-hidden="true"></i>
+              Volver a Desde la red
+            </a>
+            <a
+              id="notaOriginal"
+              class="text-[14px] text-[#8b897f] underline decoration-linen underline-offset-4 transition hover:text-orange-deep"
+              href="https://rrum.mx"
+              target="_blank"
+              rel="noopener"
+              hidden
+            >Ver original en WordPress</a>
+          </div>
+        </article>
+
+        <!-- Estado: sin slug / no encontrada -->
+        <div id="notaNotFound" class="rounded-2xl border border-linen bg-white px-7 py-10 text-center" hidden>
+          <p class="m-0 font-head text-xl text-ink-1">Esta frecuencia quedó muda.</p>
+          <p id="notaNotFoundText" class="m-0 mt-2 text-[15.5px] text-[#6b6a63]">No encontramos esa nota.</p>
+          <a
+            class="mt-6 inline-block rounded-full bg-orange px-6 py-3 font-head text-[14.5px] font-medium text-ink-0 transition hover:-translate-y-0.5 hover:bg-orange-deep hover:text-white"
+            href="/noticias/"
+          >Ver todas las noticias</a>
+        </div>
+
+        <!-- Estado: error de red / API -->
+        <div id="notaError" class="rounded-2xl border border-linen bg-white px-7 py-10 text-center" hidden>
+          <p class="m-0 font-head text-xl text-ink-1">La señal de esta nota no está disponible ahora mismo.</p>
+          <p class="m-0 mt-2 text-[15.5px] text-[#6b6a63]">El resto de la señal sigue en el aire. Puedes reintentar en unos segundos.</p>
+          <button
+            id="notaRetry"
+            type="button"
+            class="mt-6 rounded-full bg-orange px-6 py-3 font-head text-[14.5px] font-medium text-ink-0 transition hover:-translate-y-0.5 hover:bg-orange-deep hover:text-white"
+          >Reintentar</button>
+        </div>
+      </div>
+    </div>
+  </main>
+  <Footer />
+</Layout>

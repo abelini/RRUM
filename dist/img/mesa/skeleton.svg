@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Foto pendiente">
+  <rect width="512" height="512" fill="#f3efe8"/>
+  <rect y="360" width="512" height="152" fill="#ece7dd"/>
+  <circle cx="256" cy="195" r="82" fill="#c9c1b2"/>
+  <path d="M116 512c0-88 62-138 140-138s140 50 140 138z" fill="#c9c1b2"/>
+</svg>

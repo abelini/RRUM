@@ -4,8 +4,12 @@ import "../styles/global.css";
 interface Props {
   title: string;
   description: string;
+  /** Script de página: "main" (índice), "noticia" (lector) o "archivo" (noticias). nav.js se carga siempre. */
+  script?: "main" | "noticia" | "archivo";
 }
-const { title, description } = Astro.props;
+const { title, description, script = "main" } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url.origin);
+const ogImage = new URL("/img/logo-rrum.png", canonical);
 ---
 
 <!doctype html>
@@ -15,6 +19,17 @@ const { title, description } = Astro.props;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="RRUM" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
     <link rel="icon" type="image/png" href="/img/favicon-rrum.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -28,6 +43,9 @@ const { title, description } = Astro.props;
   </head>
   <body id="top" class="bg-ink-1 font-body text-cool-2 antialiased">
     <slot />
-    <script> import "../scripts/main.js"; </script>
+    <script> import "../scripts/nav.js"; </script>
+    {script === "main" && <script> import "../scripts/main.js"; </script>}
+    {script === "noticia" && <script> import "../scripts/noticia.js"; </script>}
+    {script === "archivo" && <script> import "../scripts/archivo.js"; </script>}
   </body>
 </html>

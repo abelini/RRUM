@@ -1,0 +1,71 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+---
+
+<Layout
+  title="Noticias — Red de Radios Universitarias de México"
+  description="Archivo de noticias y comunicados de la Red de Radios Universitarias de México."
+  script="archivo"
+>
+  <Header />
+  <main class="bg-cream-2">
+    <section class="section-pad">
+      <div class="container-rrum">
+        <header class="mb-14 max-w-[760px]">
+          <p class="mb-3.5 font-head text-[12.5px] font-medium uppercase tracking-[.24em] text-orange">
+            <i class="fa-solid fa-radio mr-2.5 text-[10px]"></i>Archivo de la red
+          </p>
+          <h1 class="mb-4 font-head text-[clamp(30px,4.4vw,52px)] font-bold leading-tight text-ink-1">
+            Todas las <span class="text-orange">noticias</span>
+          </h1>
+          <p class="max-w-[640px] text-[19px] text-[#6b6a66]">
+            Las notas y comunicados que están viajando por las frecuencias de la RRUM.
+          </p>
+          <p id="archivoCount" class="mt-4 font-head text-[13px] uppercase tracking-[.18em] text-[#8b897f]" aria-live="polite">
+            Cargando notas…
+          </p>
+        </header>
+
+        <div class="grid gap-6 max-md:grid-cols-1 md:grid-cols-2 lg:grid-cols-3" id="archivoGrid" aria-live="polite">
+          {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map(() => (
+            <article class="rounded-2xl bg-white ring-1 ring-linen">
+              <div class="h-40 w-full animate-pulse bg-cream-2"></div>
+              <div class="p-6">
+                <div class="mb-3 h-3 w-28 animate-pulse rounded bg-cream-2"></div>
+                <div class="mb-2 h-5 w-full animate-pulse rounded bg-cream"></div>
+                <div class="h-5 w-3/4 animate-pulse rounded bg-cream"></div>
+              </div>
+            </article>
+          ))}
+        </div>
+
+        <div id="archivoEmpty" class="mt-10 rounded-2xl border border-linen bg-white px-7 py-8 text-center text-[#6b6a63]" hidden>
+          <p class="m-0 font-head text-lg text-ink-1">Todavía no hay notas en el aire.</p>
+          <p class="m-0 mt-1 text-[15px]">Cuando se publique la primera, aparecerá aquí al instante.</p>
+        </div>
+
+        <div class="mt-10 rounded-2xl border border-linen bg-white px-7 py-8 text-center text-[#6b6a63]" id="archivoError" hidden>
+          <p class="m-0 font-head text-lg text-ink-1">La señal de noticias no está disponible ahora mismo.</p>
+          <p class="m-0 mt-1 text-[15px]">El resto de la señal sigue en el aire. Puedes reintentar en unos segundos.</p>
+          <button
+            id="archivoRetry"
+            type="button"
+            class="mt-6 rounded-full bg-orange px-6 py-3 font-head text-[14.5px] font-medium text-ink-0 transition hover:-translate-y-0.5 hover:bg-orange-deep hover:text-white"
+          >Reintentar</button>
+        </div>
+
+        <div class="mt-12 flex justify-center">
+          <button
+            id="archivoLoadMore"
+            type="button"
+            class="rounded-full border border-[#d8d5cf] bg-white px-7 py-3.5 font-head text-[15px] font-medium text-ink-1 transition hover:-translate-y-0.5 hover:border-orange hover:text-orange-deep disabled:cursor-wait disabled:opacity-60"
+            hidden
+          >Cargar más</button>
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Layout>
