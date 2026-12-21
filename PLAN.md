@@ -168,7 +168,7 @@ Página Astro que **no contiene ninguna nota**. Estructura:
   - Botón «← Volver a Desde la red» → `/#desde-la-red`.
   - Contenedor `#notaApp` con estados: skeleton (pulso como el grid actual, `aria-busy`), nota, no-encontrada y error.
   - Al montar con éxito: kicker categoría + fecha, H1 (Space Grotesk), bajada = extracto si existe, imagen destacada `rounded-2xl ring-linen` con su `alt`, cuerpo `#notaBody` con `content.rendered`.
-  - Botón final de regreso y, si la API respondió, enlace discreto «Ver original en WordPress» (`post.link`) como fallback.
+  - Botón final de regreso. (El antiguo enlace «Ver original en WordPress» se retiró por decisión del 21-dic-2026: la lectura es solo dentro del landing.)
 - `src/scripts/noticia.js`:
   - Lee `slug` de `URLSearchParams`; si falta o no calza `^[a-z0-9-]+$` → estado «falta indicar la nota».
   - Pide `postUrl(slug)` con `cache: "no-cache"` (una nota recién publicada se ve al instante). Array vacío → 404 amable. Error de red/timeout → estado error con reintento.

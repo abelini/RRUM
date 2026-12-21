@@ -5,8 +5,10 @@
 # estático gana / y el resto de rutas se redirige a su nueva casa.
 # ═══════════════════════════════════════════════════════════════
 
-# El landing estático gana la raíz del dominio.
-DirectoryIndex index.html
+# El landing estático gana la raíz del dominio. index.php va
+# segundo imprescindible: sin él, las subcarpetas heredan solo
+# index.html y /blog/ y /blog/wp-admin/ devuelven 403.
+DirectoryIndex index.html index.php
 
 # Cache largo para assets con hash del build (Astro genera /_astro/*.hash.ext)
 <IfModule mod_expires.c>

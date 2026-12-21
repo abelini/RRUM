@@ -1,12 +1,4 @@
-# ═══════════════════════════════════════════════════════════════
-# RRUM — .htaccess de la raíz del apex (landing)
-# WordPress vive en blog/ (su propio .htaccess de permalinks está
-# dentro de blog/). Este archivo solo gobierna la raíz: el landing
-# estático gana / y el resto de rutas se redirige a su nueva casa.
-# ═══════════════════════════════════════════════════════════════
-
-# El landing estático gana la raíz del dominio.
-DirectoryIndex index.html
+DirectoryIndex index.html index.php
 
 # Cache largo para assets con hash del build (Astro genera /_astro/*.hash.ext)
 <IfModule mod_expires.c>

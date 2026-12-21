@@ -24,7 +24,6 @@ import { fetchPostBySlug, stripHtml, fmtDate } from "./posts.js";
   const coverImg = document.getElementById("notaCoverImg");
   const coverCaption = document.getElementById("notaCoverCaption");
   const bodyEl = document.getElementById("notaBody");
-  const originalLink = document.getElementById("notaOriginal");
 
   function show(state) {
     loadingEl.hidden = state !== "loading";
@@ -114,13 +113,6 @@ import { fetchPostBySlug, stripHtml, fmtDate } from "./posts.js";
     }
 
     sanitizeBody(post.content?.rendered || "");
-
-    if (post.link) {
-      originalLink.href = post.link;
-      originalLink.hidden = false;
-    } else {
-      originalLink.hidden = true;
-    }
 
     show("content");
     titleEl.focus();
