@@ -4,8 +4,11 @@
    Sin reintento automático: ante error/timeout/429 cada página
    muestra su estado de error amable (con reintento manual donde aplica). */
 
+// WP vive en /blog/ desde la mudanza (mismo hosting): ese es el
+// defecto y basta compilar sin .env ni variables. PUBLIC_WP_BASE
+// queda solo como override excepcional si la API se mueve otra vez.
 export const WP_BASE = (
-  import.meta.env.PUBLIC_WP_BASE ?? "https://rrum.mx"
+  import.meta.env.PUBLIC_WP_BASE ?? "https://rrum.mx/blog"
 ).replace(/\/$/, "");
 
 const TIMEOUT_MS = 9000;
