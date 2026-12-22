@@ -21,7 +21,6 @@ import Footer from "../components/Footer.astro";
       </a>
 
       <div id="notaApp" class="mt-10" aria-live="polite" aria-busy="true">
-        <!-- Estado: cargando (skeleton) -->
         <div id="notaLoading" aria-hidden="true">
           <div class="h-3.5 w-40 animate-pulse rounded bg-cream"></div>
           <div class="mt-5 h-11 w-full animate-pulse rounded bg-cream"></div>
@@ -36,7 +35,6 @@ import Footer from "../components/Footer.astro";
           <p class="sr-only">Cargando la nota…</p>
         </div>
 
-        <!-- Estado: nota cargada -->
         <article id="notaContent" hidden>
           <p id="notaKicker" class="font-head text-[12.5px] font-medium uppercase tracking-[.22em] text-orange"></p>
           <h1
@@ -64,7 +62,6 @@ import Footer from "../components/Footer.astro";
           </div>
         </article>
 
-        <!-- Estado: sin slug / no encontrada -->
         <div id="notaNotFound" class="rounded-2xl border border-linen bg-white px-7 py-10 text-center" hidden>
           <p class="m-0 font-head text-xl text-ink-1">Esta frecuencia quedó muda.</p>
           <p id="notaNotFoundText" class="m-0 mt-2 text-[15.5px] text-[#6b6a63]">No encontramos esa nota.</p>
@@ -74,7 +71,6 @@ import Footer from "../components/Footer.astro";
           >Ver todas las noticias</a>
         </div>
 
-        <!-- Estado: error de red / API -->
         <div id="notaError" class="rounded-2xl border border-linen bg-white px-7 py-10 text-center" hidden>
           <p class="m-0 font-head text-xl text-ink-1">La señal de esta nota no está disponible ahora mismo.</p>
           <p class="m-0 mt-2 text-[15.5px] text-[#6b6a63]">El resto de la señal sigue en el aire. Puedes reintentar en unos segundos.</p>

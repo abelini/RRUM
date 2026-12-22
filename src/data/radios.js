@@ -5,6 +5,7 @@ export const radios = [
   { name: "Radio BUAP", img: "/img/radios/radio-buap.png" },
   { name: "Concepto Radial · Tec de Monterrey", img: "/img/radios/radio-concepto-radial.png" },
   { name: "Radio Educación", img: "/img/radios/radio-educacion.png" },
+  { name: "Radio UAS", img: "/img/radios/radio-uas.png" },
   { name: "Frecuencia Tec", img: "/img/radios/radio-frecuencia-tec.png" },
   { name: "Ibero Puebla", img: "/img/radios/radio-ibero.png" },
   { name: "Ibero León", img: "/img/radios/radio-ibero-leon.png" },

@@ -1,10 +1,5 @@
 @import "tailwindcss";
 
-/* ═══════════════════════════════════════════════════════════════
-   RRUM — tokens de diseño (Tailwind v4, CSS-first)
-   Paleta: carbón · naranja · gris · blanco cálido
-   Tipos:  Space Grotesk (head) · Inter (body)
-   ═══════════════════════════════════════════════════════════════ */
 @theme {
   --font-head: "Space Grotesk", system-ui, sans-serif;
   --font-body: "Inter", system-ui, sans-serif;

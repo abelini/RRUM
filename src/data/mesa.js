@@ -22,7 +22,7 @@ export const mesa = [
     name: "Itzia Ruiz Correa",
     role: "Vicepresidenta de Investigación y Actividades Académicas",
     station: "Radio Universidad de Guanajuato",
-    img: "/img/mesa/skeleton.svg",
+    img: "/img/mesa/itzia-ruiz.jpeg",
   },
   {
     name: "Felipe de Jesús Sánchez Banda",
@@ -34,7 +34,7 @@ export const mesa = [
     name: "Brenda Rodríguez García",
     role: "Vocal de Comunicación",
     station: "Radio Universidad Autónoma de Sinaloa",
-    img: "/img/mesa/skeleton.svg",
+    img: "/img/mesa/brenda-rodriguez.jpeg",
   },
   {
     name: "Leonardo Santiago Ávila",
