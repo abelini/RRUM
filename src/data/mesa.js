@@ -10,7 +10,7 @@ export const mesa = [
     name: "Luis Ernesto Reyes Gutiérrez",
     role: "Vicepresidente de Difusión",
     station: "Radio UadeO — Universidad Autónoma de Occidente",
-    img: "/img/mesa/skeleton.svg",
+    img: "/img/mesa/luis-reyes.jpeg",
   },
   {
     name: "Virginia Morales Herrera",
